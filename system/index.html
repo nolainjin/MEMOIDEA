@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E&C 센터 오픈 관리 시스템</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 헤더 -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">E&C</div>
+                <h1>질문을 만나다 - 센터 오픈 관리 시스템</h1>
+            </div>
+            <div class="header-actions">
+                <button class="btn-secondary" onclick="exportData()">데이터 내보내기</button>
+                <button class="btn-secondary" onclick="importData()">데이터 가져오기</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 컨텐츠 -->
+    <main class="main-content">
+        <div class="container">
+            <!-- 전체 진행률 대시보드 -->
+            <section class="dashboard-section">
+                <div class="card">
+                    <h2>전체 프로젝트 진행 현황</h2>
+                    <div class="overall-progress">
+                        <div class="progress-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">전체 진행률</span>
+                                <span class="stat-value" id="overall-percentage">0%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">완료된 작업</span>
+                                <span class="stat-value" id="completed-tasks">0/0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">예상 완료일</span>
+                                <span class="stat-value" id="estimated-date">-</span>
+                            </div>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="overall-progress-bar"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 단계별 워크플로우 -->
+            <section class="workflow-section">
+                <h2>센터 오픈 단계별 워크플로우</h2>
+
+                <!-- Phase 탭 -->
+                <div class="phase-tabs">
+                    <button class="phase-tab active" data-phase="1">Phase 1<br><small>기획 및 준비</small></button>
+                    <button class="phase-tab" data-phase="2">Phase 2<br><small>브랜딩 및 마케팅</small></button>
+                    <button class="phase-tab" data-phase="3">Phase 3<br><small>공간 및 시스템</small></button>
+                    <button class="phase-tab" data-phase="4">Phase 4<br><small>프로그램 개발</small></button>
+                    <button class="phase-tab" data-phase="5">Phase 5<br><small>테스트 및 시범</small></button>
+                    <button class="phase-tab" data-phase="6">Phase 6<br><small>정식 오픈</small></button>
+                    <button class="phase-tab" data-phase="7">Phase 7<br><small>운영 및 개선</small></button>
+                </div>
+
+                <!-- Phase 컨텐츠 -->
+                <div class="phase-content" id="phase-content">
+                    <!-- 동적으로 생성됨 -->
+                </div>
+            </section>
+
+            <!-- 메모 및 노트 섹션 -->
+            <section class="notes-section">
+                <div class="card">
+                    <h2>프로젝트 메모</h2>
+                    <div class="notes-header">
+                        <button class="btn-primary" onclick="addNote()">+ 새 메모 추가</button>
+                    </div>
+                    <div class="notes-list" id="notes-list">
+                        <!-- 동적으로 생성됨 -->
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 모달: 메모 추가/수정 -->
+    <div class="modal" id="note-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">새 메모 추가</h3>
+                <button class="modal-close" onclick="closeNoteModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="note-title">제목</label>
+                    <input type="text" id="note-title" placeholder="메모 제목을 입력하세요">
+                </div>
+                <div class="form-group">
+                    <label for="note-content">내용</label>
+                    <textarea id="note-content" rows="8" placeholder="메모 내용을 입력하세요"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="note-phase">관련 Phase</label>
+                    <select id="note-phase">
+                        <option value="">선택 안 함</option>
+                        <option value="1">Phase 1 - 기획 및 준비</option>
+                        <option value="2">Phase 2 - 브랜딩 및 마케팅</option>
+                        <option value="3">Phase 3 - 공간 및 시스템</option>
+                        <option value="4">Phase 4 - 프로그램 개발</option>
+                        <option value="5">Phase 5 - 테스트 및 시범</option>
+                        <option value="6">Phase 6 - 정식 오픈</option>
+                        <option value="7">Phase 7 - 운영 및 개선</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeNoteModal()">취소</button>
+                <button class="btn-primary" onclick="saveNote()">저장</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
